@@ -70,6 +70,8 @@ print(json.dumps({"log": {"loglevel": "warning"},
     "users": [{"id": u.username, "encryption": q["encryption"], "flow": q["flow"]}]}]}}]}))
 PY
   : > "$T/allow.txt"
+  # The guard is root without CAP_DAC_OVERRIDE: it needs world-readable files, like on a server.
+  chmod 755 "$T"
   chmod 644 "$T/client.json" "$T/Caddyfile" "$T/allow.txt"
 
   # tls/reality: Caddy shares Xray's network namespace (host networking on a VPS).
@@ -141,6 +143,8 @@ EOF
   expect "client has the fixed address" "$client_ip" "$CLIENT_IP"
   echo "$client_ip/32" > "$T/list.txt"; chmod 644 "$T/list.txt"
   "${DC[@]}" --profile guard up -d guard >/dev/null 2>&1; sleep 2
+  local nft=(docker run --rm --network "container:$P-$entry-1" --cap-add NET_ADMIN --entrypoint nft "$GUARD_IMAGE")
+  expect "guard loaded its table" "$("${nft[@]}" list tables | grep -c tunnelvision_guard || true)" 1
   "${DC[@]}" restart client >/dev/null 2>&1; sleep 2
   expect_not "guard blocks listed network" "$(via https://example.com/)" 200
   echo "$client_ip" > "$T/allow.txt"
@@ -148,9 +152,7 @@ EOF
   "${DC[@]}" restart client >/dev/null 2>&1; sleep 2
   expect "guard allowlist wins" "$(via https://example.com/)" 200
   "${DC[@]}" --profile guard stop guard >/dev/null 2>&1
-  local tables
-  tables=$(docker run --rm --network "container:$P-$entry-1" --cap-add NET_ADMIN --entrypoint nft "$GUARD_IMAGE" list tables)
-  expect "guard removes its table on stop" "$(grep -c tunnelvision_guard <<<"$tables" || true)" 0
+  expect "guard removes its table on stop" "$("${nft[@]}" list tables | grep -c tunnelvision_guard || true)" 0
 
   docker stats --no-stream --format "info [$MODE] xray memory: {{.MemUsage}}" "$P-xray-1"
   if [[ $FAILED != 0 ]]; then "${DC[@]}" --profile guard logs --no-color | tail -40; fi
