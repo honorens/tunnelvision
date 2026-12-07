@@ -51,7 +51,7 @@ jobs:
           cache-from: type=gha,scope=guard
           cache-to: type=gha,scope=guard,mode=max
 
-      - name: End-to-end test (TLS and Reality)
+      - name: End-to-end test (tls, reality, proxy)
         run: ./test/e2e.sh
         env:
           SKIP_BUILD: "1"
