@@ -13,6 +13,7 @@ if [[ -z "${SKIP_BUILD:-}" ]]; then
   docker build -q -t "$XRAY_IMAGE" "$ROOT" >/dev/null
   docker build -q -t "$GUARD_IMAGE" "$ROOT/guard" >/dev/null
 fi
+docker pull -q curlimages/curl >/dev/null   # keep pull output out of the checks
 MODES=("$@"); [[ ${#MODES[@]} -gt 0 ]] || MODES=(tls reality proxy)
 
 FAILED=0
@@ -73,7 +74,7 @@ PY
 
   # tls/reality: Caddy shares Xray's network namespace (host networking on a VPS).
   # proxy: Xray and an independent Caddy on one Docker network (an existing reverse proxy).
-  local entry=xray xray_net="networks: { net: { aliases: [vpn.test] } }" caddy_net="network_mode: service:xray"
+  local CLIENT_IP=10.250.73.200 entry=xray xray_net="networks: { net: { aliases: [vpn.test] } }" caddy_net="network_mode: service:xray"
   if [[ "$MODE" == proxy ]]; then
     entry=caddy
     xray_net="networks: { net: { aliases: [tunnelvision] } }"
@@ -109,9 +110,10 @@ services:
     image: $XRAY_IMAGE
     user: "0"
     volumes: ["$T/client.json:/etc/xray/config.json:ro", "pki:/data:ro"]
-    networks: [net]
+    # Fixed address: Docker may hand out a new IP on restart, and the guard checks target this one.
+    networks: { net: { ipv4_address: $CLIENT_IP } }
     depends_on: [caddy]
-networks: { net: {} }
+networks: { net: { ipam: { config: [{ subnet: 10.250.73.0/24 }] } } }
 volumes: { pki: {} }
 EOF
   "${DC[@]}" up -d xray caddy >/dev/null 2>&1
@@ -136,6 +138,7 @@ EOF
   # Guard: block the client's address, then allow it, then make sure rules are removed on stop.
   local client_ip
   client_ip=$(docker inspect -f "{{(index .NetworkSettings.Networks \"$NET\").IPAddress}}" "$P-client-1")
+  expect "client has the fixed address" "$client_ip" "$CLIENT_IP"
   echo "$client_ip/32" > "$T/list.txt"; chmod 644 "$T/list.txt"
   "${DC[@]}" --profile guard up -d guard >/dev/null 2>&1; sleep 2
   "${DC[@]}" restart client >/dev/null 2>&1; sleep 2
