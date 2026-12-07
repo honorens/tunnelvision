@@ -1,0 +1,31 @@
+name: blocklist
+
+on:
+  schedule:
+    - cron: "41 3 * * *" # daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Rebuild guard/scanners.txt from upstream lists
+        run: python3 guard/update.py guard/scanners.txt
+
+      - name: Open a pull request with the changes
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: blocklist/update
+          delete-branch: true
+          commit-message: "guard: update scanner networks"
+          title: "guard: update scanner networks"
+          body: |
+            Automated refresh of `guard/scanners.txt` by `guard/update.py`.
+            Review the added and removed networks before merging; the guard
+            containers pick up the merged list within a day.

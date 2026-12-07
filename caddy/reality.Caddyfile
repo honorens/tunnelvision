@@ -1,0 +1,28 @@
+# Reality mode: Xray owns TCP 443 and forwards unauthenticated TLS (scanners,
+# browsers) to this Caddy on 127.0.0.1:8443 with a PROXY protocol header.
+{
+	admin off
+	auto_https disable_redirects
+	https_port 8443
+	servers 127.0.0.1:8443 {
+		listener_wrappers {
+			proxy_protocol {
+				allow 127.0.0.1/32
+			}
+			tls
+		}
+		# No HTTP/3: UDP 443 is not served and Alt-Svc must not advertise port 8443.
+		protocols h1 h2
+	}
+}
+
+# Port 80 serves ACME HTTP-01 challenges and redirects everything else.
+http://{$DOMAIN} {
+	redir https://{host}{uri} permanent
+}
+
+https://{$DOMAIN}:8443 {
+	bind 127.0.0.1
+	respond 404
+	header -Server
+}

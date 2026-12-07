@@ -1,0 +1,5 @@
+# generated secrets and local settings
+.env
+xray/
+client/
+allow.txt

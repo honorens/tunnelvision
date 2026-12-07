@@ -1,0 +1,56 @@
+# Host networking: Caddy sees real client IPs, Xray can use sendThrough with a
+# second public IPv4, and the guard manages nftables in the host namespace.
+# Variables (MODE, XRAY_USER, COMPOSE_PROFILES, ...) come from .env written by setup.sh.
+services:
+  xray:
+    image: ${XRAY_IMAGE:-ghcr.io/honorens/tunnelvision:latest}
+    build: .
+    network_mode: host
+    restart: unless-stopped
+    # TLS mode: unprivileged, listens on 127.0.0.1. Reality mode: root without
+    # capabilities except binding port 443.
+    user: ${XRAY_USER:-65532:65532}
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 128m
+    environment:
+      GOMEMLIMIT: 96MiB
+    volumes:
+      - ./xray/config.json:/etc/xray/config.json:ro
+
+  caddy:
+    image: caddy:2.11.9-alpine
+    network_mode: host
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - ./caddy/${MODE:-tls}.Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [xray]
+
+  guard:
+    image: ${GUARD_IMAGE:-ghcr.io/honorens/tunnelvision-guard:latest}
+    build: guard
+    profiles: [guard]
+    network_mode: host
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    cap_add: [NET_ADMIN]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 32m
+    volumes:
+      - ./allow.txt:/etc/tunnelvision/allow.txt:ro
+
+volumes:
+  caddy_data:
+  caddy_config:

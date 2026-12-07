@@ -1,0 +1,38 @@
+# Proxy mode: only Xray, on the Docker network of an existing reverse proxy (Caddy, nginx, ...).
+# The proxy terminates TLS and forwards the secret XHTTP path to h2c://tunnelvision:${XRAY_PORT}.
+# Selected through COMPOSE_FILE in .env, written by `setup.sh --mode proxy`.
+services:
+  xray:
+    image: ${XRAY_IMAGE:-ghcr.io/honorens/tunnelvision:latest}
+    build: .
+    container_name: ${PROXY_UPSTREAM:-tunnelvision}
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 128m
+    environment:
+      GOMEMLIMIT: 96MiB
+    volumes:
+      - ./xray/config.json:/etc/xray/config.json:ro
+    networks: [proxy]
+
+  guard:
+    image: ${GUARD_IMAGE:-ghcr.io/honorens/tunnelvision-guard:latest}
+    build: guard
+    profiles: [guard]
+    network_mode: host
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    cap_add: [NET_ADMIN]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 32m
+    volumes:
+      - ./allow.txt:/etc/tunnelvision/allow.txt:ro
+
+networks:
+  proxy:
+    name: ${PROXY_NETWORK:-web}
+    external: true
