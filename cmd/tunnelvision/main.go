@@ -11,6 +11,7 @@ import (
 	"os"
 	"os/signal"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"syscall"
 
@@ -18,6 +19,7 @@ import (
 	"golang.org/x/term"
 
 	"github.com/honorens/tunnelvision"
+	"github.com/honorens/tunnelvision/internal/clients"
 	"github.com/honorens/tunnelvision/internal/deploy"
 )
 
@@ -272,12 +274,15 @@ func (c *cli) showLink(res *deploy.Result) error {
 			return err
 		}
 		fmt.Fprint(c.out, code.ToSmallString(false))
-		fmt.Fprintln(c.out, "Scan this in v2rayNG (Android) or Happ (iPhone), or import the link:")
-		fmt.Fprintln(c.out)
+		fmt.Fprintln(c.out, "1. Get a VPN app:")
+		for _, app := range clients.For(runtime.GOOS, runtime.GOARCH) {
+			fmt.Fprintf(c.out, "   %-8s for %-14s %s\n", app.Name, app.Device, app.URL)
+		}
+		fmt.Fprint(c.out, "2. Scan the code with it, or import this link:\n\n")
 	}
 	fmt.Fprintln(c.stdout, res.Link)
 	if c.interactive {
-		fmt.Fprintln(c.out, "\nAnyone with this link can use your server: share it only privately.")
+		fmt.Fprintln(c.out, "\n3. Connect.\n\nAnyone with this link can use your server: share it only privately.")
 	}
 	return nil
 }

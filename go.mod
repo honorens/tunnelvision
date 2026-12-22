@@ -3,6 +3,7 @@ module github.com/honorens/tunnelvision
 go 1.26.0
 
 require (
+	github.com/gioui-plugins/gio-plugins v0.9.2
 	github.com/skip2/go-qrcode v0.0.0-20200617195104-da1b6568686e
 	golang.org/x/crypto v0.62.0
 	golang.org/x/sys v0.51.0
@@ -11,6 +12,7 @@ require (
 
 require (
 	gioui.org/cmd v0.10.3 // indirect
+	git.wow.st/gmp/jni v0.0.0-20210610011705-34026c7e22d0 // indirect
 	github.com/BurntSushi/toml v1.4.1-0.20240526193622-a339e1f7089c // indirect
 	github.com/akavel/rsrc v0.10.1 // indirect
 	golang.org/x/exp/typeparams v0.0.0-20231108232855-2478ac86f678 // indirect

@@ -154,16 +154,29 @@ func (a *App) doneScreen(gtx layout.Context) []layout.Widget {
 			}, gap(18),
 		}
 	}
-	device := "1. Install a VPN app: v2rayNG on Android, Happ on iPhone, v2rayN on a computer.\n2. Scan this code with it, or copy the link and import it.\n3. Connect."
+	next := "Then scan the code with it, or copy the link and import it, and connect."
 	if a.opts.Phone {
-		device = "1. Install a VPN app: v2rayNG on Android, Happ on iPhone.\n2. Copy the link and choose “Import from clipboard” in the app. Other devices can scan the code.\n3. Connect."
+		next = "Then copy the link, choose “Import from clipboard” in the app and connect. Other devices can scan the code."
 	}
-	return append(rows,
+	rows = append(rows,
 		a.exitSign, gap(16),
 		func(gtx layout.Context) layout.Dimensions {
 			return signButton(gtx, th, &a.copyLink, a.copyLabel(gtx, "Copy the link"))
-		}, gap(18),
-		body(th, device).Layout, gap(14),
+		}, gap(22),
+		strong(th, "No VPN app yet? Get one:").Layout, gap(10),
+	)
+	for i, c := range a.opts.Clients {
+		rows = append(rows, func(gtx layout.Context) layout.Dimensions {
+			return linkCard(gtx, th, &a.clients[i], c.Name, "for "+c.Device)
+		}, gap(8))
+	}
+	if a.openByHand != "" {
+		rows = append(rows,
+			hint(th, "The browser did not open. Go to this address yourself:").Layout,
+			selectable(code(th, a.openByHand, 13), &a.linkText).Layout, gap(8))
+	}
+	return append(rows,
+		gap(6), body(th, next).Layout, gap(14),
 		hint(th, "Anyone with this link can use your server, so share it only privately. To see it again, set up the same server once more: nothing changes on it.").Layout,
 		gap(4),
 		func(gtx layout.Context) layout.Dimensions {

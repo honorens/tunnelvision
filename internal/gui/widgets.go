@@ -87,6 +87,40 @@ func textButton(gtx layout.Context, th *material.Theme, click *widget.Clickable,
 	})
 }
 
+// linkCard leads out of the app, to a download.
+func linkCard(gtx layout.Context, th *material.Theme, click *widget.Clickable, name, detail string) layout.Dimensions {
+	gtx.Constraints.Min.X = gtx.Constraints.Max.X
+	return click.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
+		semantic.Button.Add(gtx.Ops)
+		pointer.CursorPointer.Add(gtx.Ops)
+		line := outline
+		if click.Hovered() || gtx.Focused(click) {
+			line = sodium
+		}
+		return layout.Background{}.Layout(gtx,
+			func(gtx layout.Context) layout.Dimensions {
+				rounded(gtx, gtx.Constraints.Min, corner, surface)
+				border(gtx, gtx.Constraints.Min, 0, corner, 1.5, line)
+				return layout.Dimensions{Size: gtx.Constraints.Min}
+			},
+			func(gtx layout.Context) layout.Dimensions {
+				return layout.Inset{Top: 14, Bottom: 12, Left: 16, Right: 16}.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
+					return layout.Flex{Alignment: layout.Baseline}.Layout(gtx,
+						layout.Rigid(strong(th, name).Layout),
+						layout.Rigid(gap(8)),
+						layout.Flexed(1, hint(th, detail).Layout),
+						layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+							l := strong(th, "Download →")
+							l.Color = sodium
+							return l.Layout(gtx)
+						}),
+					)
+				})
+			},
+		)
+	})
+}
+
 // field is a labelled text input.
 type field struct {
 	widget.Editor

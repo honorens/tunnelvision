@@ -50,15 +50,7 @@ Have [Node.js](https://nodejs.org)? One line on your computer is enough:
 npx tunnelvision
 ```
 
-```text
-  Server address: 203.0.113.7
-  User name [root]:
-  Your domain [none, use a free automatic one]:
-  ✓ Logging in
-  ✓ Checking the server
-  ✓ Preparing Docker
-  ··●·· Creating your keys 4s
-```
+<img src="docs/images/npx.svg" alt="Run npx tunnelvision, enter your server and password, wait, scan the code with the VPN app, connect" width="100%">
 
 To keep it: `npm install -g tunnelvision`. No Node.js? Download the same
 [command line app](docs/install.md#command-line-app) as a single file.
@@ -71,15 +63,16 @@ curl -fsSL https://github.com/honorens/tunnelvision/releases/latest/download/ins
 
 ## Then connect
 
-```text
- ┌────────────────┐     ┌──────────────────┐     ┌───────────┐
- │ Install the    │ ──▶ │ Scan the QR code │ ──▶ │ Connect ✓ │
- │ VPN app        │     │ or paste the link│     │           │
- └────────────────┘     └──────────────────┘     └───────────┘
-   v2rayNG · Happ · v2rayN
-```
+| Your device | VPN app | |
+|---|---|---|
+| **Android** | v2rayNG | [Download](https://github.com/2dust/v2rayNG/releases/latest) (the file ending in `universal.apk`) |
+| | or Happ | [Download](https://github.com/Happ-proxy/happ-android/releases/latest/download/Happ.apk) |
+| **iPhone, iPad** | Happ | [App Store](https://apps.apple.com/app/happ-proxy-utility/id6504287215) |
+| **Windows** | v2rayN | [Download](https://github.com/2dust/v2rayN/releases/latest/download/v2rayN-windows-64.zip) |
+| **macOS** (M1 and newer) | v2rayN | [Download](https://github.com/2dust/v2rayN/releases/latest/download/v2rayN-macos-arm64.dmg) |
+| **Linux** | v2rayN | [Download](https://github.com/2dust/v2rayN/releases/latest/download/v2rayN-linux-64.deb) |
 
-Details for every device: [docs/clients.md](docs/clients.md).
+Open it, scan the QR code or paste the link, press connect. Step by step: [docs/clients.md](docs/clients.md).
 
 > [!IMPORTANT]
 > The link is the key to your server. Share it only privately.

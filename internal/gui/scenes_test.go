@@ -16,6 +16,7 @@ import (
 	"gioui.org/op"
 	"gioui.org/unit"
 
+	"github.com/honorens/tunnelvision/internal/clients"
 	"github.com/honorens/tunnelvision/internal/deploy"
 )
 
@@ -58,6 +59,11 @@ func scenes() []scene {
 		{name: "work-phone", phone: true, setup: work},
 		{name: "done", setup: func(a *App) error { return a.finish(&result) }},
 		{name: "done-phone", phone: true, setup: func(a *App) error { return a.finish(&result) }},
+		{name: "apps-phone", phone: true, setup: func(a *App) error {
+			err := a.finish(&result)
+			a.list.Position = layout.Position{First: 3, BeforeEnd: true}
+			return err
+		}},
 		{name: "problem-phone", phone: true, setup: func(a *App) error {
 			a.step = deploy.StepCheck
 			a.fail(&deploy.Problem{Title: "Port 443 is already used by \"nginx\".", Fix: "Use a server without another website on it."})
@@ -79,7 +85,11 @@ func (s scene) render() (*image.RGBA, error) {
 		size, scale = image.Pt(390, 844), 2
 	}
 	now := time.Unix(1_700_000_000, 0)
-	a, err := New(nil, Options{Phone: s.phone, Invalidate: func() {}, Now: func() time.Time { return now }})
+	goos := "windows"
+	if s.phone {
+		goos = "android"
+	}
+	a, err := New(nil, Options{Phone: s.phone, Clients: clients.For(goos, "amd64"), Invalidate: func() {}, Now: func() time.Time { return now }})
 	if err != nil {
 		return nil, err
 	}

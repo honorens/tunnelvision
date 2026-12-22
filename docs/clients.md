@@ -2,9 +2,11 @@
 
 | Device | App | Import |
 |---|---|---|
-| **Android** | [v2rayNG](https://github.com/2dust/v2rayNG/releases) | **+** → *Scan QR code* or *Import from clipboard* |
-| **iPhone, iPad** | Happ (App Store) | *Scan QR code* or paste the link |
-| **Windows, macOS, Linux** | [v2rayN](https://github.com/2dust/v2rayN/releases) | *Servers → Import Share Links from clipboard* |
+| **Android** | [v2rayNG](https://github.com/2dust/v2rayNG/releases/latest) (file ending in `universal.apk`) or [Happ](https://github.com/Happ-proxy/happ-android/releases/latest/download/Happ.apk) | **+** → *Scan QR code* or *Import from clipboard* |
+| **iPhone, iPad** | [Happ](https://apps.apple.com/app/happ-proxy-utility/id6504287215) | *Scan QR code* or paste the link |
+| **Windows, macOS, Linux** | [v2rayN](https://github.com/2dust/v2rayN/releases/latest) | *Servers → Import Share Links from clipboard* |
+
+<img src="images/npx.svg" alt="Run npx tunnelvision, enter your server and password, wait, scan the code with the VPN app, connect" width="100%">
 
 ```text
   Tunnelvision                 VPN app on your phone
@@ -30,7 +32,8 @@ which every Xray-based app has.
 
 ## Android: v2rayNG
 
-1. Install v2rayNG from [GitHub releases](https://github.com/2dust/v2rayNG/releases) or Google Play.
+1. Install v2rayNG from [GitHub releases](https://github.com/2dust/v2rayNG/releases/latest)
+   (it is not on Google Play; take the file ending in `universal.apk`).
 2. Copy the link, then **+ → Import config from clipboard** (or **Scan QR code**).
 3. Tap the profile, then the connect button; allow the VPN permission.
 

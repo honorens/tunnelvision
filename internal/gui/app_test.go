@@ -12,6 +12,7 @@ import (
 	"gioui.org/op"
 	"gioui.org/unit"
 
+	"github.com/honorens/tunnelvision/internal/clients"
 	"github.com/honorens/tunnelvision/internal/deploy"
 )
 
@@ -52,11 +53,16 @@ type harness struct {
 	router input.Router
 	ops    op.Ops
 	wake   chan struct{}
+	opened chan string
 }
 
 func newHarness(t *testing.T, b *fakeBackend) *harness {
-	h := &harness{t: t, wake: make(chan struct{}, 100)}
-	a, err := New(b, Options{Invalidate: func() { h.wake <- struct{}{} }})
+	h := &harness{t: t, wake: make(chan struct{}, 100), opened: make(chan string, 1)}
+	a, err := New(b, Options{
+		Clients:    []clients.App{{Name: "App", URL: "https://example.com/app"}},
+		OpenURL:    func(url string) error { h.opened <- url; return errors.New("no browser") },
+		Invalidate: func() { h.wake <- struct{}{} },
+	})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -152,5 +158,23 @@ func TestCancelIgnoresLateResults(t *testing.T) {
 	h.frame()
 	if h.screen != screenForm {
 		t.Errorf("a cancelled job changed the screen to %d", h.screen)
+	}
+}
+
+func TestDownloadLink(t *testing.T) {
+	h := newHarness(t, &fakeBackend{inspection: deploy.Inspection{Known: true}})
+	h.server.SetText("203.0.113.7")
+	h.start.Click()
+	h.waitFor(screenDone)
+	h.clients[0].Click()
+	h.frame()
+	if url := <-h.opened; url != "https://example.com/app" {
+		t.Errorf("opened %q", url)
+	}
+	for deadline := time.Now().Add(5 * time.Second); h.openByHand == ""; h.frame() {
+		if time.Now().After(deadline) {
+			t.Fatal("the address is not shown when no browser opens")
+		}
+		time.Sleep(10 * time.Millisecond)
 	}
 }

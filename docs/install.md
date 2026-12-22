@@ -56,6 +56,8 @@ You do not need this to *use* the VPN on an iPhone: set the server up from any o
 
 ## npx and npm
 
+<img src="images/npx.svg" alt="Run npx tunnelvision, enter your server and password, wait, scan the code with the VPN app, connect" width="100%">
+
 ```sh
 npx tunnelvision                  # run once, nothing stays installed
 npm install -g tunnelvision       # or install it, then run: tunnelvision

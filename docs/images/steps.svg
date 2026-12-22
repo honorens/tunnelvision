@@ -10,7 +10,7 @@
     .l2 { animation-name: lamp2 } .l3 { animation-name: lamp3 } .l4 { animation-name: lamp4 }
     .qr { animation: qr 9s infinite }
     .car { animation: car 9s ease-in-out infinite }
-    @keyframes type { 0% { width: 0 } 18%, 100% { width: 170px } }
+    @keyframes type { 0% { clip-path: inset(0 100% 0 0) } 18%, 100% { clip-path: inset(0 0 0 0) } }
     @keyframes lamp1 { 0%, 24% { fill: #46515a } 29%, 100% { fill: #4fe0a6 } }
     @keyframes lamp2 { 0%, 34% { fill: #46515a } 39%, 100% { fill: #4fe0a6 } }
     @keyframes lamp3 { 0%, 44% { fill: #46515a } 49%, 100% { fill: #4fe0a6 } }
@@ -31,7 +31,7 @@
     <circle cx="38" cy="38" r="20" fill="#ffb02e"/><text class="n" x="38" y="47" text-anchor="middle">1</text>
     <text class="h" x="70" y="47">Enter your server</text>
     <rect x="22" y="80" width="296" height="46" rx="8" fill="#14181b" stroke="#ffb02e" stroke-width="2"/>
-    <svg x="38" y="80" width="170" height="46"><svg class="type" width="170" height="46"><text x="0" y="31" font-size="22">203.0.113.7</text></svg></svg>
+    <text class="type" x="38" y="111" font-size="22">203.0.113.7</text>
     <text class="p" x="22" y="160">Address and password from</text>
     <text class="p" x="22" y="185">your hosting provider</text>
   </g>

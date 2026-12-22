@@ -26,6 +26,7 @@ jobs:
         run: go install github.com/rhysd/actionlint/cmd/actionlint@latest
       - run: make lint
       - run: make test
+        env: { CHECK_LINKS: "1" }
       - name: The tag has to match VERSION
         if: github.ref_type == 'tag'
         run: test "$GITHUB_REF_NAME" = "v$(cat VERSION)"

@@ -7,7 +7,11 @@ npx tunnelvision
 Answer a few questions, wait a few minutes, scan the QR code. You need a server (VPS) with Ubuntu or
 Debian; its address and password come from your hosting provider. A domain is optional.
 
-<img src="https://raw.githubusercontent.com/honorens/tunnelvision/main/docs/images/steps.svg" alt="1. Enter your server. 2. Wait a few minutes. 3. Scan the code." width="100%">
+<img src="https://raw.githubusercontent.com/honorens/tunnelvision/main/docs/images/npx.svg" alt="Run npx tunnelvision, enter your server and password, wait, scan the code with the VPN app, connect" width="100%">
+
+VPN apps for the code: [v2rayNG](https://github.com/2dust/v2rayNG/releases/latest) (Android),
+[Happ](https://apps.apple.com/app/happ-proxy-utility/id6504287215) (iPhone),
+[v2rayN](https://github.com/2dust/v2rayN/releases/latest) (Windows, macOS, Linux).
 
 To keep it installed: `npm install -g tunnelvision`
 

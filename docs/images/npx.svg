@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="t">
+<title id="t">Run npx tunnelvision, enter your server and its password, wait until all steps are done, scan the QR code with the VPN app on your phone, and connect</title>
+<style>
+text{font-family:Overpass,"Segoe UI",system-ui,sans-serif}
+.m{font-family:"Overpass Mono",ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;font-size:20px}
+.b{font-weight:700}.t{font-size:18px}.h{font-size:24px;font-weight:800;fill:#f4f1e8}
+.c{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.cmd{animation:cmd 18s infinite}@keyframes cmd{0%,3.33%{clip-path:inset(0 100% 0 0);animation-timing-function:steps(16)}11.67%,100%{clip-path:inset(0 0 0 0)}}
+.ansp{animation:ansp 18s infinite}@keyframes ansp{0%,14.72%{opacity:0}15.32%,100%{opacity:1}}
+.ans{animation:ans 18s infinite}@keyframes ans{0%,16.67%{clip-path:inset(0 100% 0 0);animation-timing-function:steps(11)}22.22%,100%{clip-path:inset(0 0 0 0)}}
+.pwp{animation:pwp 18s infinite}@keyframes pwp{0%,24.72%{opacity:0}25.32%,100%{opacity:1}}
+.pw{animation:pw 18s infinite}@keyframes pw{0%,26.67%{clip-path:inset(0 100% 0 0);animation-timing-function:steps(10)}31.11%,100%{clip-path:inset(0 0 0 0)}}
+.r0{opacity:0;animation:r0 18s infinite}@keyframes r0{0%,34.44%{opacity:0}34.94%,40.56%{opacity:1}41.06%,100%{opacity:0}}
+.d0{animation:d0 18s infinite}@keyframes d0{0%,40.56%{opacity:0}41.16%,100%{opacity:1}}
+.s0{animation:s0 18s infinite}@keyframes s0{0%,34.44%{opacity:0}35.04%,100%{opacity:1}}
+.r1{opacity:0;animation:r1 18s infinite}@keyframes r1{0%,40.56%{opacity:0}41.06%,46.67%{opacity:1}47.17%,100%{opacity:0}}
+.d1{animation:d1 18s infinite}@keyframes d1{0%,46.67%{opacity:0}47.27%,100%{opacity:1}}
+.s1{animation:s1 18s infinite}@keyframes s1{0%,40.56%{opacity:0}41.16%,100%{opacity:1}}
+.r2{opacity:0;animation:r2 18s infinite}@keyframes r2{0%,46.67%{opacity:0}47.17%,52.78%{opacity:1}53.28%,100%{opacity:0}}
+.d2{animation:d2 18s infinite}@keyframes d2{0%,52.78%{opacity:0}53.38%,100%{opacity:1}}
+.s2{animation:s2 18s infinite}@keyframes s2{0%,46.67%{opacity:0}47.27%,100%{opacity:1}}
+.r3{opacity:0;animation:r3 18s infinite}@keyframes r3{0%,52.78%{opacity:0}53.28%,58.89%{opacity:1}59.39%,100%{opacity:0}}
+.d3{animation:d3 18s infinite}@keyframes d3{0%,58.89%{opacity:0}59.49%,100%{opacity:1}}
+.s3{animation:s3 18s infinite}@keyframes s3{0%,52.78%{opacity:0}53.38%,100%{opacity:1}}
+.qr{animation:qr 18s infinite}@keyframes qr{0%,60.56%{opacity:0}61.16%,100%{opacity:1}}
+.phone{animation:phone 18s ease-in-out infinite}@keyframes phone{0%,64.44%{transform:translateX(0)}70.00%,78.89%{transform:translateX(-150px)}83.33%,100%{transform:translateX(0)}}
+.scan{opacity:0;animation:scan 18s infinite}@keyframes scan{0%,70.00%{opacity:0}70.50%,78.89%{opacity:1}79.39%,100%{opacity:0}}
+.cam{opacity:0;animation:cam 18s infinite}@keyframes cam{0%,63.33%{opacity:0}63.83%,78.89%{opacity:1}79.39%,100%{opacity:0}}
+.on{animation:on 18s infinite}@keyframes on{0%,84.44%{opacity:0}85.04%,100%{opacity:1}}
+.beam{animation:beam 18s infinite}@keyframes beam{0%,70.56%{transform:translateY(0)}74.44%{transform:translateY(120px)}78.33%,100%{transform:translateY(0)}}
+.knob{transform:translateX(44px);animation:knob 18s infinite}@keyframes knob{0%,83.33%{transform:translateX(0)}85.56%,100%{transform:translateX(44px)}}
+.dots{animation:dots 1.2s linear infinite}@keyframes dots{to{stroke-dashoffset:-44}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="1200" height="420" rx="18" fill="#14181b"/>
+<g><rect x="28" y="28" width="630" height="364" rx="12" fill="#20262a"/><path d="M28 72V40a12 12 0 0 1 12-12H646a12 12 0 0 1 12 12V72Z" fill="#2b3237"/><circle cx="54" cy="50" r="7" fill="#ff6b57"/><circle cx="78" cy="50" r="7" fill="#ffb02e"/><circle cx="102" cy="50" r="7" fill="#4fe0a6"/><text class="t" x="343" y="56" text-anchor="middle" fill="#a9b2b8">your computer</text></g>
+<text class="m" x="52" y="112" fill="#4fe0a6">$</text>
+<text class="m b cmd" x="76" y="112" fill="#ffb02e">npx tunnelvision</text>
+<text class="m ansp" x="52" y="150" fill="#a9b2b8">Server address:</text>
+<text class="m b ans" x="245" y="150" fill="#f4f1e8">203.0.113.7</text>
+<text class="m pwp" x="52" y="182" fill="#a9b2b8">Password:</text>
+<text class="m b pw" x="172" y="182" fill="#f4f1e8">••••••••••</text>
+<text class="m s0" x="84" y="226" fill="#f4f1e8">Logging in</text><circle class="r0" cx="60" cy="219" r="7" fill="#ffb02e"/><path class="d0 c" d="M53 219l5 6 10-12" stroke="#4fe0a6"/>
+<text class="m s1" x="84" y="258" fill="#f4f1e8">Preparing Docker</text><circle class="r1" cx="60" cy="251" r="7" fill="#ffb02e"/><path class="d1 c" d="M53 251l5 6 10-12" stroke="#4fe0a6"/>
+<text class="m s2" x="84" y="290" fill="#f4f1e8">Creating your keys</text><circle class="r2" cx="60" cy="283" r="7" fill="#ffb02e"/><path class="d2 c" d="M53 283l5 6 10-12" stroke="#4fe0a6"/>
+<text class="m s3" x="84" y="322" fill="#f4f1e8">Getting a certificate</text><circle class="r3" cx="60" cy="315" r="7" fill="#ffb02e"/><path class="d3 c" d="M53 315l5 6 10-12" stroke="#4fe0a6"/>
+<g class="qr"><g transform="translate(470 196) scale(1.45)"><rect width="108" height="108" rx="4" fill="#fff"/><path fill="#14181b" fill-rule="evenodd" d="M10 10h28v28H10zM16 16v16h16V16zM70 10h28v28H70zM76 16v16h16V16zM10 70h28v28H10zM16 76v16h16V76zM21 21h6v6h-6zM81 21h6v6h-6zM21 81h6v6h-6zM46 10h6v12h-6zM56 16h6v6h-6zM46 28h12v6H46zM10 46h12v6H10zM28 46h6v12h-6zM42 44h12v12H42zM60 46h6v6h-6zM72 46h12v6H72zM90 46h8v12h-8zM46 62h6v12h-6zM58 60h12v6H58zM76 60h8v12h-8zM60 74h6v12h-6zM46 82h8v16h-8zM72 78h12v6H72zM90 74h8v10h-8zM66 90h12v8H66zM86 90h12v8H86z"/></g><text class="t" x="548" y="384" text-anchor="middle" fill="#a9b2b8">scan me</text></g>
+<g class="on"><path d="M936 176H1010M936 236H1010" stroke="#ffb02e" stroke-width="4"/><path class="dots" d="M940 206H1010" stroke="#4fe0a6" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 20"/>
+<g fill="none" stroke="#f4f1e8" stroke-width="4"><circle cx="1084" cy="206" r="54"/><ellipse cx="1084" cy="206" rx="22" ry="54"/><path d="M1030 206h108M1039 177h90M1039 235h90"/></g><text class="h" x="1084" y="296" text-anchor="middle">Internet</text></g>
+<g class="phone"><g transform="translate(740 60)">
+<rect width="170" height="300" rx="24" fill="#101315" stroke="#f4f1e8" stroke-width="4"/><rect x="60" y="12" width="50" height="8" rx="4" fill="#46515a"/>
+<text x="85" y="64" text-anchor="middle" font-size="20" font-weight="800" fill="#f4f1e8">VPN app</text>
+<rect x="39" y="196" width="92" height="48" rx="24" fill="#46515a"/><rect class="on" x="39" y="196" width="92" height="48" rx="24" fill="#4fe0a6"/><circle class="knob" cx="63" cy="220" r="18" fill="#fff"/>
+<text class="on t" x="85" y="276" text-anchor="middle" font-weight="700" fill="#4fe0a6">Connected</text>
+<g class="on"><path d="M85 92l34 12v26c0 22-15 36-34 44-19-8-34-22-34-44v-26Z" fill="#12805a" stroke="#4fe0a6" stroke-width="4"/><path class="c" d="M69 132l12 13 21-25" stroke="#fff"/></g>
+<g class="cam"><rect x="10" y="78" width="150" height="206" rx="12" fill="#101315"/><path class="c" d="M25 124V104H45M125 104H145V124M145 224V244H125M45 244H25V224" stroke="#ffb02e"/><g transform="translate(38 126) scale(.87)"><rect width="108" height="108" rx="4" fill="#fff"/><path fill="#14181b" fill-rule="evenodd" d="M10 10h28v28H10zM16 16v16h16V16zM70 10h28v28H70zM76 16v16h16V16zM10 70h28v28H10zM16 76v16h16V76zM21 21h6v6h-6zM81 21h6v6h-6zM21 81h6v6h-6zM46 10h6v12h-6zM56 16h6v6h-6zM46 28h12v6H46zM10 46h12v6H10zM28 46h6v12h-6zM42 44h12v12H42zM60 46h6v6h-6zM72 46h12v6H72zM90 46h8v12h-8zM46 62h6v12h-6zM58 60h12v6H58zM76 60h8v12h-8zM60 74h6v12h-6zM46 82h8v16h-8zM72 78h12v6H72zM90 74h8v10h-8zM66 90h12v8H66zM86 90h12v8H86z"/></g><g class="scan"><path class="beam" d="M28 114H142" stroke="#4fe0a6" stroke-width="4"/></g></g>
+</g></g>
+</svg>

@@ -20,6 +20,7 @@ import (
 	"gioui.org/widget/material"
 	"github.com/skip2/go-qrcode"
 
+	"github.com/honorens/tunnelvision/internal/clients"
 	"github.com/honorens/tunnelvision/internal/deploy"
 )
 
@@ -31,8 +32,10 @@ type Backend interface {
 
 // Options describe the device the app runs on.
 type Options struct {
-	Phone      bool   // no SSH keys on disk, and the VPN app is likely on this device
-	Invalidate func() // asks for a new frame; called from other goroutines
+	Phone      bool               // no SSH keys on disk, and the VPN app is likely on this device
+	Clients    []clients.App      // VPN apps to offer
+	OpenURL    func(string) error // opens the browser or the app store; called from other goroutines
+	Invalidate func()             // asks for a new frame; called from other goroutines
 	Now        func() time.Time
 }
 
@@ -76,6 +79,8 @@ type App struct {
 	showDetails                                                  bool
 	copiedAt                                                     time.Time
 	linkText, fingerprint, logText                               widget.Selectable
+	clients                                                      []widget.Clickable
+	openByHand                                                   string // address that could not be opened
 	list                                                         widget.List
 }
 
@@ -89,6 +94,7 @@ func New(backend Backend, opts Options) (*App, error) {
 		opts.Now = time.Now
 	}
 	a := &App{backend: backend, opts: opts, theme: th, updates: make(chan func(), 64)}
+	a.clients = make([]widget.Clickable, len(opts.Clients))
 	a.list.Axis = layout.Vertical
 	a.server = newField("Server address", "203.0.113.7", "From the e-mail or control panel of your hosting provider.", key.HintURL)
 	a.password = newField("Password", "", "", key.HintPassword)
@@ -326,9 +332,24 @@ func (a *App) update(gtx layout.Context) {
 	if a.copyLink.Clicked(gtx) {
 		a.copy(gtx, a.result.Link)
 	}
+	for i := range a.clients {
+		if a.clients[i].Clicked(gtx) {
+			a.open(a.opts.Clients[i].URL)
+		}
+	}
 	if a.copyLog.Clicked(gtx) {
 		a.copy(gtx, strings.Join(a.log, "\n"))
 	}
+}
+
+func (a *App) open(url string) {
+	a.openByHand = ""
+	job := a.job
+	go func() {
+		if err := a.opts.OpenURL(url); err != nil {
+			a.post(context.Background(), job, func() { a.openByHand = url })
+		}
+	}()
 }
 
 func (a *App) copy(gtx layout.Context, s string) {

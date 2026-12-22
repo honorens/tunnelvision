@@ -13,6 +13,7 @@ import (
 	"gioui.org/layout"
 	"gioui.org/op"
 
+	"github.com/honorens/tunnelvision/internal/clients"
 	"github.com/honorens/tunnelvision/internal/deploy"
 	"github.com/honorens/tunnelvision/internal/gui"
 )
@@ -47,7 +48,13 @@ func run() error {
 		app.StatusColor(gui.Background),
 		app.NavigationColor(gui.Background),
 	)
-	ui, err := gui.New(installer, gui.Options{Phone: phone, Invalidate: w.Invalidate})
+	links := &browser{window: &w}
+	ui, err := gui.New(installer, gui.Options{
+		Phone:      phone,
+		Clients:    clients.For(runtime.GOOS, runtime.GOARCH),
+		OpenURL:    links.open,
+		Invalidate: w.Invalidate,
+	})
 	if err != nil {
 		return err
 	}
@@ -56,6 +63,8 @@ func run() error {
 		switch e := w.Event().(type) {
 		case app.DestroyEvent:
 			return e.Err
+		case app.ViewEvent:
+			links.attach(e)
 		case app.FrameEvent:
 			gtx := app.NewContext(&ops, e)
 			event.Op(gtx.Ops, &w)
