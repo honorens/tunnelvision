@@ -93,7 +93,7 @@ jobs:
 
   release:
     if: github.ref_type == 'tag'
-    needs: [check, install, package, ios]
+    needs: [check, install, package]
     runs-on: ubuntu-latest
     permissions:
       contents: write

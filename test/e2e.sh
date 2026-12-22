@@ -65,9 +65,9 @@ else:  # test-only: trust Caddy's local CA
         "certificates": [{"usage": "verify", "certificateFile": "/data/caddy/pki/authorities/local/root.crt"}]}
 print(json.dumps({"log": {"loglevel": "warning"},
   "inbounds": [{"listen": "0.0.0.0", "port": 1080, "protocol": "socks", "settings": {"udp": False}}],
-  "outbounds": [{"protocol": "vless", "streamSettings": stream, "settings": {"vnext": [{
+  "outbounds": [{"protocol": "vless", "streamSettings": stream, "settings": {
     "address": u.hostname, "port": u.port,
-    "users": [{"id": u.username, "encryption": q["encryption"], "flow": q["flow"]}]}]}}]}))
+    "id": u.username, "encryption": q["encryption"], "flow": q["flow"]}}]}))
 PY
   : > "$T/allow.txt"
   # The guard is root without CAP_DAC_OVERRIDE: it needs world-readable files, like on a server.

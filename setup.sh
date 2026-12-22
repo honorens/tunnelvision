@@ -190,8 +190,8 @@ cat > client/client.json <<EOF
     {
       "tag": "proxy",
       "protocol": "vless",
-      "settings": { "vnext": [{ "address": "$DOMAIN", "port": 443,
-        "users": [{ "id": "$UUID", "encryption": "$ENCRYPTION", "flow": "xtls-rprx-vision" }] }] },
+      "settings": { "address": "$DOMAIN", "port": 443,
+        "id": "$UUID", "encryption": "$ENCRYPTION", "flow": "xtls-rprx-vision" },
       "streamSettings": {
         "network": "xhttp",
         $CLIENT_SECURITY

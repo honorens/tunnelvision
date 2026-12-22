@@ -53,7 +53,7 @@ connect, it most likely lacks VLESS Encryption; try another app.
 
 The server keeps a ready configuration in `/opt/tunnelvision/client/client.json`.
 
-1. Get `xray` 25.9+ from [Xray-core releases](https://github.com/XTLS/Xray-core/releases)
+1. Get `xray` 25.9.10 or newer from [Xray-core releases](https://github.com/XTLS/Xray-core/releases)
    (the zip includes `geoip.dat`, which `client.json` uses) or `brew install xray`.
 2. Run `xray run -c client.json`.
 3. Point applications at SOCKS5 `127.0.0.1:10808` or HTTP `127.0.0.1:10809`, for example

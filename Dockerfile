@@ -1,7 +1,7 @@
 # Minimal Xray image: official static release binary + geoip.dat on scratch.
 # The fetch stage only downloads files, so it runs on the build platform (no QEMU needed).
 FROM --platform=$BUILDPLATFORM alpine:3.25.0 AS fetch
-ARG XRAY_VERSION=v26.11.9
+ARG XRAY_VERSION=v26.12.22
 ARG TARGETARCH
 RUN apk add --no-cache curl unzip
 WORKDIR /x
