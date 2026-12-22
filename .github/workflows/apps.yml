@@ -1,0 +1,110 @@
+name: apps
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with: { go-version-file: go.mod }
+      - run: sudo apt-get update -q && xargs sudo apt-get install -yq < .github/linux-packages.txt
+      - name: Install actionlint
+        run: go install github.com/rhysd/actionlint/cmd/actionlint@latest
+      - run: make lint
+      - run: make test
+      - name: The tag has to match VERSION
+        if: github.ref_type == 'tag'
+        run: test "$GITHUB_REF_NAME" = "v$(cat VERSION)"
+
+  install:
+    name: install on an empty server
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with: { go-version-file: go.mod }
+      - run: ./test/install.sh
+
+  package:
+    needs: check
+    strategy:
+      matrix:
+        include:
+          - { target: cli, runner: ubuntu-latest }
+          - { target: windows, runner: ubuntu-latest }
+          - { target: android, runner: ubuntu-latest }
+          - { target: linux, runner: ubuntu-22.04 } # an old glibc, so that it runs on most systems
+          - { target: linux, runner: ubuntu-22.04-arm }
+          - { target: macos, runner: macos-latest }
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with: { go-version-file: go.mod }
+      - if: matrix.target == 'linux'
+        run: sudo apt-get update -q && xargs sudo apt-get install -yq < .github/linux-packages.txt
+      - name: Restore the Android signing key
+        if: matrix.target == 'android' && github.ref_type == 'tag'
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE" ]; then
+            echo "::warning::No ANDROID_KEYSTORE_BASE64 secret: signing with a temporary key, updates will need a reinstall"
+            exit 0
+          fi
+          printf '%s' "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/android.keystore"
+          echo "ANDROID_KEYSTORE=$RUNNER_TEMP/android.keystore" >> "$GITHUB_ENV"
+      - run: make package-${{ matrix.target }}
+        env:
+          GOGIO_SIGNPASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.target }}-${{ runner.arch }}
+          path: dist/*
+          if-no-files-found: error
+
+  ios:
+    needs: check
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with: { go-version-file: go.mod }
+      - run: brew install --quiet xcodegen
+      - run: make ios
+      - name: Build without signing
+        run: >-
+          xcodebuild build -quiet -project ios/Tunnelvision.xcodeproj -scheme Tunnelvision
+          -destination generic/platform=iOS CODE_SIGNING_ALLOWED=NO
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: [check, install, package, ios]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: { path: dist, merge-multiple: true }
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd dist && sha256sum -- * > SHA256SUMS)
+          gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --title "tunnelvision ${GITHUB_REF_NAME#v}" \
+            --notes-file .github/release-notes.md --generate-notes

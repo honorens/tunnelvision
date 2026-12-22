@@ -1,28 +1,27 @@
-# Connecting clients
+# Connect your devices
 
-`setup.sh` writes everything a client needs to `client/` next to it (mode 600, git-ignored):
-
-| File | Format | Used by |
+| Device | App | Import |
 |---|---|---|
-| `client/link.txt` | one `vless://` URI | phone and desktop apps: paste it or scan it as a QR code |
-| `client/client.json` | Xray client config | the `xray` command line client on Linux, macOS, Windows |
-| `client/caddy.txt` | Caddyfile snippet | proxy mode only: the server side for your existing Caddy |
+| **Android** | [v2rayNG](https://github.com/2dust/v2rayNG/releases) | **+** → *Scan QR code* or *Import from clipboard* |
+| **iPhone, iPad** | Happ (App Store) | *Scan QR code* or paste the link |
+| **Windows, macOS, Linux** | [v2rayN](https://github.com/2dust/v2rayN/releases) | *Servers → Import Share Links from clipboard* |
 
-The link **is** the credential: anyone who has it can use the server. Send it only over a
-private channel, and rotate it with `./setup.sh --force <domain>` + `docker compose up -d`
-(every client then needs the new link).
-
-## Getting the link off the server
-
-```sh
-ssh my-server cat /path/to/tunnelvision/client/link.txt                         # text
-ssh my-server cat /path/to/tunnelvision/client/link.txt | qrencode -t ansiutf8  # QR in the terminal
-ssh my-server cat /path/to/tunnelvision/client/link.txt | qrencode -o vpn.png   # QR as an image
+```text
+  Tunnelvision                 VPN app on your phone
+ ┌─────────────┐              ┌─────────────┐
+ │  ▄▄▄ ▄ ▄▄▄  │   scan  ───▶ │  + import   │ ──▶  Connect ──▶  ifconfig.me shows
+ │  █▄█ ▀ █▄█  │              │             │                   the address of your server
+ └─────────────┘              └─────────────┘
 ```
 
-`qrencode` is in Homebrew, apt, dnf and pacman. Delete QR images after scanning.
+> [!IMPORTANT]
+> The link **is** the key: anyone who has it can use the server. Send it only over a private channel.
+> Lost a phone? Create a new link (**Replace the existing setup** in the app, or `-new-link`); every
+> device then needs the new one.
 
-## Client requirements
+**Need the link again?** Set the same server up once more, or run `tunnelvision link root@<server>`.
+
+## Which apps work
 
 The server uses XHTTP with Vision and **VLESS Encryption**, so the app must embed
 **Xray-core 25.9 or newer**. Apps based on sing-box (Hiddify, sing-box, Karing, NekoBox in
@@ -51,6 +50,8 @@ import `vless://` links from the clipboard or a QR code. If an app imports the l
 connect, it most likely lacks VLESS Encryption; try another app.
 
 ## Command line: Xray with client.json
+
+The server keeps a ready configuration in `/opt/tunnelvision/client/client.json`.
 
 1. Get `xray` 25.9+ from [Xray-core releases](https://github.com/XTLS/Xray-core/releases)
    (the zip includes `geoip.dat`, which `client.json` uses) or `brew install xray`.

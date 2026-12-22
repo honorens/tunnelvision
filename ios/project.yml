@@ -1,0 +1,78 @@
+# Xcode project for iPhone and iPad; generate it with "make ios".
+name: Tunnelvision
+options:
+  bundleIdPrefix: io.github.honorens
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    MARKETING_VERSION: ${VERSION}
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ${DEVELOPMENT_TEAM}
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: NO # the Go compiler needs its caches
+targets:
+  Tunnelvision:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+      - path: Assets.xcassets
+        optional: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.honorens.tunnelvision
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SUPPORTED_PLATFORMS: iphoneos
+        OTHER_LDFLAGS: [$(inherited), $(DERIVED_FILE_DIR)/libtunnelvision.a, -lresolv]
+        CLANG_ENABLE_OBJC_ARC: YES
+        CLANG_ENABLE_MODULES: YES
+    dependencies:
+      - sdk: Metal.framework
+      - sdk: QuartzCore.framework
+      - sdk: UIKit.framework
+      - sdk: Security.framework
+    preBuildScripts:
+      - name: Build the Go app
+        script: ./build-go.sh
+        basedOnDependencyAnalysis: false
+        outputFiles: [$(DERIVED_FILE_DIR)/libtunnelvision.a]
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Tunnelvision
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UIUserInterfaceStyle: Dark
+        UIViewControllerBasedStatusBarAppearance: true
+        NSLocalNetworkUsageDescription: Needed only if the server you set up is in your own network.
+        ITSAppUsesNonExemptEncryption: false
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UISupportedInterfaceOrientations~ipad:
+          [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleApplication:
+              - UISceneConfigurationName: Main
+                UISceneDelegateClassName: SceneDelegate
+  TunnelvisionUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.honorens.tunnelvision.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "6.0"
+    dependencies:
+      - target: Tunnelvision
+schemes:
+  Tunnelvision:
+    build:
+      targets:
+        Tunnelvision: all
+    test:
+      targets: [TunnelvisionUITests]

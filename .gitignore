@@ -3,3 +3,9 @@
 xray/
 client/
 allow.txt
+# build results
+dist/
+*.syso
+ios/*.xcodeproj/
+ios/Info.plist
+ios/Assets.xcassets/

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" role="img" aria-labelledby="t">
+  <title id="t">Three steps: enter your server, wait a few minutes, scan the code</title>
+  <style>
+    text { font-family: Overpass, "Segoe UI", system-ui, sans-serif; fill: #f4f1e8 }
+    .n { font-size: 26px; font-weight: 800; fill: #14181b }
+    .h { font-size: 27px; font-weight: 800 }
+    .p { font-size: 19px; fill: #a9b2b8 }
+    .type { animation: type 9s steps(11) infinite }
+    .l1, .l2, .l3, .l4 { fill: #4fe0a6; animation: lamp1 9s infinite }
+    .l2 { animation-name: lamp2 } .l3 { animation-name: lamp3 } .l4 { animation-name: lamp4 }
+    .qr { animation: qr 9s infinite }
+    .car { animation: car 9s ease-in-out infinite }
+    @keyframes type { 0% { width: 0 } 18%, 100% { width: 170px } }
+    @keyframes lamp1 { 0%, 24% { fill: #46515a } 29%, 100% { fill: #4fe0a6 } }
+    @keyframes lamp2 { 0%, 34% { fill: #46515a } 39%, 100% { fill: #4fe0a6 } }
+    @keyframes lamp3 { 0%, 44% { fill: #46515a } 49%, 100% { fill: #4fe0a6 } }
+    @keyframes lamp4 { 0%, 54% { fill: #46515a } 59%, 100% { fill: #4fe0a6 } }
+    @keyframes qr { 0%, 60% { opacity: .12 } 68%, 100% { opacity: 1 } }
+    @keyframes car { 0%, 10% { transform: translateX(0) } 40%, 55% { transform: translateX(400px) } 75%, 100% { transform: translateX(800px) } }
+    @media (prefers-reduced-motion: reduce) {
+      .type, .l1, .l2, .l3, .l4, .qr, .car { animation: none }
+    }
+  </style>
+  <rect width="1200" height="340" rx="18" fill="#14181b"/>
+  <path d="M60 296H1140" stroke="#101315" stroke-width="26" stroke-linecap="round"/>
+  <path d="M70 296H1130" stroke="#f4f1e8" stroke-width="3" stroke-dasharray="26 22" opacity=".6"/>
+  <g class="car"><rect x="176" y="283" width="48" height="17" rx="6" fill="#ffb02e"/><rect x="186" y="274" width="26" height="14" rx="5" fill="#ffb02e"/><circle cx="188" cy="301" r="5" fill="#f4f1e8"/><circle cx="212" cy="301" r="5" fill="#f4f1e8"/></g>
+
+  <g transform="translate(40 36)">
+    <rect width="340" height="206" rx="12" fill="#20262a"/>
+    <circle cx="38" cy="38" r="20" fill="#ffb02e"/><text class="n" x="38" y="47" text-anchor="middle">1</text>
+    <text class="h" x="70" y="47">Enter your server</text>
+    <rect x="22" y="80" width="296" height="46" rx="8" fill="#14181b" stroke="#ffb02e" stroke-width="2"/>
+    <svg x="38" y="80" width="170" height="46"><svg class="type" width="170" height="46"><text x="0" y="31" font-size="22">203.0.113.7</text></svg></svg>
+    <text class="p" x="22" y="160">Address and password from</text>
+    <text class="p" x="22" y="185">your hosting provider</text>
+  </g>
+  <g transform="translate(430 36)">
+    <rect width="340" height="206" rx="12" fill="#20262a"/>
+    <circle cx="38" cy="38" r="20" fill="#ffb02e"/><text class="n" x="38" y="47" text-anchor="middle">2</text>
+    <text class="h" x="70" y="47">Wait a few minutes</text>
+    <rect class="l1" x="22" y="82" width="28" height="13" rx="6.500"/><text class="p" x="64" y="95">Docker</text>
+    <rect class="l2" x="22" y="110" width="28" height="13" rx="6.500"/><text class="p" x="64" y="123">Your secret keys</text>
+    <rect class="l3" x="22" y="138" width="28" height="13" rx="6.500"/><text class="p" x="64" y="151">Tunnel</text>
+    <rect class="l4" x="22" y="166" width="28" height="13" rx="6.500"/><text class="p" x="64" y="179">Security certificate</text>
+  </g>
+  <g transform="translate(820 36)">
+    <rect width="340" height="206" rx="12" fill="#12805a"/>
+    <rect x="5" y="5" width="330" height="196" rx="9" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/>
+    <circle cx="38" cy="38" r="20" fill="#f4f1e8"/><text class="n" x="38" y="47" text-anchor="middle">3</text>
+    <text class="h" x="70" y="47">Scan and go</text>
+    <g class="qr" transform="translate(24 76)">
+      <rect width="108" height="108" rx="6" fill="#fff"/>
+      <path fill="#14181b" fill-rule="evenodd" d="M10 10h28v28H10zM16 16v16h16V16zM70 10h28v28H70zM76 16v16h16V16zM10 70h28v28H10zM16 76v16h16V76zM21 21h6v6h-6zM81 21h6v6h-6zM21 81h6v6h-6zM46 10h6v12h-6zM56 16h6v6h-6zM46 28h12v6H46zM10 46h12v6H10zM28 46h6v12h-6zM42 44h12v12H42zM60 46h6v6h-6zM72 46h12v6H72zM90 46h8v12h-8zM46 62h6v12h-6zM58 60h12v6H58zM76 60h8v12h-8zM60 74h6v12h-6zM46 82h8v16h-8zM72 78h12v6H72zM90 74h8v10h-8zM66 90h12v8H66zM86 90h12v8H86z"/>
+    </g>
+    <text class="p" x="150" y="112" style="fill:#fff">The code opens</text>
+    <text class="p" x="150" y="137" style="fill:#fff">your tunnel in</text>
+    <text class="p" x="150" y="162" style="fill:#fff">the VPN app</text>
+  </g>
+</svg>

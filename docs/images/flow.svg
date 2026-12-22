@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-labelledby="t">
+  <title id="t">Your devices reach the internet through an encrypted tunnel to your server; everyone else sees an empty website</title>
+  <style>
+    text { font-family: Overpass, "Segoe UI", system-ui, sans-serif; fill: #f4f1e8; text-anchor: middle }
+    .h { font-size: 23px; font-weight: 800 } .p { font-size: 18px; fill: #a9b2b8 }
+    .go { animation: flow 1.4s linear infinite } .no { animation: flow 2.4s linear infinite }
+    @keyframes flow { to { stroke-dashoffset: -48 } }
+    @media (prefers-reduced-motion: reduce) { .go, .no { animation: none } }
+  </style>
+  <rect width="1200" height="360" rx="18" fill="#14181b"/>
+  <g fill="none" stroke="#f4f1e8" stroke-width="4">
+    <rect x="70" y="76" width="54" height="94" rx="9"/><path d="M90 156h14"/>
+    <rect x="144" y="98" width="100" height="62" rx="6"/><path d="M132 170h124"/>
+  </g>
+  <text class="h" x="160" y="208">Your devices</text>
+  <path d="M290 88H590M290 164H590" stroke="#ffb02e" stroke-width="5"/>
+  <rect x="290" y="91" width="300" height="70" fill="#ffb02e" opacity=".14"/>
+  <path class="go" d="M300 126H580" stroke="#4fe0a6" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 22"/>
+  <text class="p" x="440" y="198">encrypted, looks like a normal website</text>
+  <rect x="620" y="60" width="250" height="150" rx="12" fill="#12805a"/>
+  <rect x="625" y="65" width="240" height="140" rx="9" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/>
+  <text class="h" x="745" y="126">Your server</text>
+  <text class="p" x="745" y="156" style="fill:#fff">Caddy + Xray</text>
+  <path class="go" d="M890 126H990" stroke="#4fe0a6" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 22"/>
+  <g fill="none" stroke="#f4f1e8" stroke-width="4"><circle cx="1070" cy="122" r="52"/><ellipse cx="1070" cy="122" rx="22" ry="52"/><path d="M1018 122h104M1027 94h86M1027 150h86"/></g>
+  <text class="h" x="1070" y="208">Internet</text>
+  <g fill="none" stroke="#ff6b57" stroke-width="4"><circle cx="146" cy="282" r="22"/><path d="M162 298l20 20"/></g>
+  <text class="p" x="282" y="302">Scanners, curious visitors</text>
+  <path class="no" d="M400 296H745V222" fill="none" stroke="#ff6b57" stroke-width="5" stroke-dasharray="12 12"/>
+  <text class="p" x="915" y="302">see only “404 Not Found”</text>
+</svg>

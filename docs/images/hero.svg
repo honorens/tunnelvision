@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="t">
+  <title id="t">Tunnelvision: your own VPN server in a few minutes</title>
+  <style>
+    .seg { animation: drive 3.2s linear infinite }
+    .dash { animation: road 1.6s linear infinite }
+    @keyframes drive { 0%{transform:scale(1.0000)} 12.5%{transform:scale(1.0916)} 25%{transform:scale(1.1916)} 37.5%{transform:scale(1.3008)} 50%{transform:scale(1.4200)} 62.5%{transform:scale(1.5501)} 75%{transform:scale(1.6921)} 87.5%{transform:scale(1.8472)} 100%{transform:scale(2.0164)} }
+    @keyframes road { to { stroke-dashoffset: -60 } }
+    text { font-family: Overpass, "Highway Gothic", "Segoe UI", system-ui, sans-serif }
+    @media (prefers-reduced-motion: reduce) { .seg, .dash { animation: none } }
+  </style>
+  <defs>
+    <path id="arch" d="M-95 52V-10C-95-55.3-52.5-92 0-92S95-55.3 95-10V52Z"/>
+    <g id="lamps"><ellipse cx="-34" cy="-70" rx="12" ry="5" fill="#ffb02e" opacity=".25"/><ellipse cx="34" cy="-70" rx="12" ry="5" fill="#ffb02e" opacity=".25"/><ellipse cx="-34" cy="-70" rx="5" ry="1.300" fill="#ffe0a3"/><ellipse cx="34" cy="-70" rx="5" ry="1.300" fill="#ffe0a3"/></g>
+    <clipPath id="frame"><rect width="1200" height="420" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="420" fill="#1b2125"/>
+    <g transform="translate(860 235)">
+      <g transform="scale(9.5000)"><g class="seg"><use href="#arch" fill="#51452f"/><use href="#lamps"/></g></g>
+      <g transform="scale(6.6901)"><g class="seg"><use href="#arch" fill="#1b2125"/></g></g>
+      <g transform="scale(4.7114)"><g class="seg"><use href="#arch" fill="#51452f"/><use href="#lamps"/></g></g>
+      <g transform="scale(3.3179)"><g class="seg"><use href="#arch" fill="#1b2125"/></g></g>
+      <g transform="scale(2.3365)"><g class="seg"><use href="#arch" fill="#51452f"/><use href="#lamps"/></g></g>
+      <g transform="scale(1.6454)"><g class="seg"><use href="#arch" fill="#1b2125"/></g></g>
+      <g transform="scale(1.1588)"><g class="seg"><use href="#arch" fill="#51452f"/><use href="#lamps"/></g></g>
+      <g transform="scale(0.8160)"><g class="seg"><use href="#arch" fill="#1b2125"/></g></g>
+      <g transform="scale(0.5747)"><g class="seg"><use href="#arch" fill="#51452f"/><use href="#lamps"/></g></g>
+      <g transform="scale(0.4047)"><g class="seg"><use href="#arch" fill="#1b2125"/></g></g>
+      <g transform="scale(0.2850)"><g class="seg"><use href="#arch" fill="#51452f"/><use href="#lamps"/></g></g>
+      <g transform="scale(0.2007)"><g class="seg"><use href="#arch" fill="#1b2125"/></g></g>
+      <g transform="scale(0.1413)"><g class="seg"><use href="#arch" fill="#51452f"/><use href="#lamps"/></g></g>
+      <g transform="scale(0.0995)"><g class="seg"><use href="#arch" fill="#1b2125"/></g></g>
+      <path d="M-10 6H10L900 440H-900Z" fill="#101315"/>
+      <path class="dash" d="M0 10V200" stroke="#f4f1e8" stroke-width="5" stroke-dasharray="24 36"/>
+      <use href="#arch" transform="scale(.24)" fill="#4fe0a6" opacity=".35"/>
+      <use href="#arch" transform="scale(.16)" fill="#baf7dd"/>
+    </g>
+    <path d="M0 0H640L520 420H0Z" fill="#14181b"/>
+    <text x="64" y="170" font-size="68" font-weight="800" fill="#f4f1e8">tunnelvision</text>
+    <text x="66" y="222" font-size="28" fill="#a9b2b8">Your own VPN server in a few minutes.</text>
+    <text x="66" y="258" font-size="28" fill="#a9b2b8">No terminal needed.</text>
+    <rect x="64" y="298" width="330" height="58" rx="10" fill="#ffb02e"/>
+    <rect x="69" y="303" width="320" height="48" rx="7" fill="none" stroke="#14181b" stroke-width="2" opacity=".75"/>
+    <text x="229" y="335" font-size="23" font-weight="800" fill="#14181b" text-anchor="middle">Set up my server</text>
+  </g>
+</svg>

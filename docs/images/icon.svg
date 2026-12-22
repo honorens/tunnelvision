@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <title>Tunnelvision</title>
+  <defs>
+    <path id="arch" d="M-95 52V-10C-95-55.300-52.500-92 0-92S95-55.300 95-10V52Z"/>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8df0c8"/><stop offset="1" stop-color="#4fe0a6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="#ffb02e"/>
+  <g transform="translate(512 590)">
+    <use href="#arch" transform="scale(5.200)" fill="#2b3237"/>
+    <use href="#arch" transform="scale(4.100)" fill="#a87a2f"/>
+    <use href="#arch" transform="scale(3.200)" fill="#1b2125"/>
+    <use href="#arch" transform="scale(2.400)" fill="#a87a2f"/>
+    <path d="M-152 83H152L900 440H-900Z" fill="#101315"/>
+    <use href="#arch" transform="scale(1.600)" fill="url(#sky)"/>
+    <path d="M-7 105H7L12 160H-12ZM-17 205H17L30 330H-30Z" fill="#f4f1e8"/>
+  </g>
+</svg>

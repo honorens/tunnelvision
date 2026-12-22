@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Generates the server config and everything a client needs, then prints the link.
+# install.sh calls this for you; run it directly for proxy mode or a custom setup.
 #
 #   ./setup.sh vpn.example.com                   tls: bundled Caddy terminates TLS on 443
 #   ./setup.sh --mode reality vpn.example.com    reality: Xray owns 443, bundled Caddy is the target
@@ -229,7 +230,7 @@ echo "OK ($MODE mode). Client files: client/link.txt, client/client.json"
 if [[ "$MODE" == proxy ]]; then
   echo "Caddy: add client/caddy.txt to the $DOMAIN site block; Xray joins the '$PROXY_NETWORK' network."
 fi
-echo "Start: docker compose up -d"
+echo "Start: docker compose up -d --force-recreate"
 echo
 echo "$LINK"
 if command -v qrencode >/dev/null; then qrencode -t ANSIUTF8 -m 1 "$LINK"; fi
