@@ -1,0 +1,21 @@
+{
+  "name": "tunnelvision",
+  "version": "0.0.0",
+  "description": "Your own VPN server in a few minutes: enter the address of a server, get a QR code",
+  "keywords": ["vpn", "vless", "xray", "xhttp", "reality", "self-hosted", "installer", "cli"],
+  "homepage": "https://github.com/honorens/tunnelvision#readme",
+  "bugs": "https://github.com/honorens/tunnelvision/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/honorens/tunnelvision.git",
+    "directory": "npm"
+  },
+  "license": "MIT",
+  "type": "module",
+  "bin": { "tunnelvision": "bin/tunnelvision.js" },
+  "files": ["bin"],
+  "os": ["darwin", "linux", "win32"],
+  "cpu": ["arm64", "x64"],
+  "engines": { "node": ">=18" },
+  "publishConfig": { "access": "public" }
+}

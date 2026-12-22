@@ -1,8 +1,8 @@
 # Development tasks; "make help" lists them.
 VERSION := $(shell cat VERSION)
-SCRIPTS := install.sh setup.sh guard/guard.sh test/e2e.sh test/install.sh ios/build-go.sh scripts/package.sh
+SCRIPTS := install.sh setup.sh guard/guard.sh test/e2e.sh test/install.sh test/npm.sh ios/build-go.sh scripts/package.sh
 
-.PHONY: help lint test e2e cli app screenshots ios package-cli package-macos package-windows package-linux package-android clean
+.PHONY: help lint test e2e cli app screenshots ios package-cli package-npm package-macos package-windows package-linux package-android clean
 
 help: ## Show this list
 	@awk -F ':.*## ' '/^[a-z0-9-]+:.*## / {printf "  %-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -39,7 +39,7 @@ ios/Assets.xcassets/AppIcon.appiconset: cmd/tunnelvision-app/appicon.png
 ios: ios/Assets.xcassets/AppIcon.appiconset ## Generate the Xcode project (needs XcodeGen; DEVELOPMENT_TEAM=<id> to sign)
 	cd ios && VERSION=$(VERSION) DEVELOPMENT_TEAM=$(DEVELOPMENT_TEAM) xcodegen generate
 
-package-cli package-macos package-windows package-linux package-android: package-%: ## Build release files into dist/
+package-cli package-npm package-macos package-windows package-linux package-android: package-%: ## Build release files into dist/
 	./scripts/package.sh $*
 
 clean: ## Remove build results

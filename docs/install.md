@@ -4,11 +4,12 @@
             Which way is for me?
 
   I have a computer or a phone  ───▶  The app
+  I have Node.js                ───▶  npx tunnelvision
   I like the terminal           ───▶  Command line app
   I am already on the server    ───▶  One command
 ```
 
-All three do the same: they install Docker, create your keys, start the tunnel, get a certificate and
+All of them do the same: they install Docker, create your keys, start the tunnel, get a certificate and
 show you the link.
 
 ## The app
@@ -53,9 +54,20 @@ open ios/Tunnelvision.xcodeproj      # select your iPhone and press ▶
 
 You do not need this to *use* the VPN on an iPhone: set the server up from any other device and scan the code.
 
+## npx and npm
+
+```sh
+npx tunnelvision                  # run once, nothing stays installed
+npm install -g tunnelvision       # or install it, then run: tunnelvision
+```
+
+Needs [Node.js](https://nodejs.org) 18 or newer on Windows, macOS or Linux. The package contains the
+[command line app](#command-line-app): it downloads nothing else and runs no install scripts.
+Update with `npm install -g tunnelvision@latest`.
+
 ## Command line app
 
-Download `tunnelvision-cli-<system>-<processor>` from the
+Without Node.js, download `tunnelvision-cli-<system>-<processor>` from the
 [latest release](https://github.com/honorens/tunnelvision/releases/latest). On macOS and Linux:
 
 ```sh
@@ -105,4 +117,4 @@ Do not add an `AAAA` record. At Cloudflare, switch the orange cloud off.
 
 ## Update
 
-Run the same setup again, with any of the three ways. The link stays the same.
+Run the same setup again, in any of these ways. The link stays the same.

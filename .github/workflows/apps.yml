@@ -3,8 +3,8 @@ name: apps
 on:
   push:
     branches: [main]
-    tags: ["v*"]
   pull_request:
+  workflow_call: # release.yml builds the same files for a tag
   workflow_dispatch:
 
 permissions:
@@ -73,9 +73,33 @@ jobs:
           GOGIO_SIGNPASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
       - uses: actions/upload-artifact@v7
         with:
-          name: ${{ matrix.target }}-${{ runner.arch }}
+          name: app-${{ matrix.target }}-${{ runner.arch }}
           path: dist/*
           if-no-files-found: error
+      - if: matrix.target == 'cli'
+        run: make package-npm
+      - if: matrix.target == 'cli'
+        uses: actions/upload-artifact@v7
+        with:
+          name: npm
+          path: dist/*.tgz
+          if-no-files-found: error
+
+  npm:
+    name: npm package on ${{ matrix.runner }}
+    needs: package
+    strategy:
+      matrix:
+        runner: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: lts/* }
+      - uses: actions/download-artifact@v8
+        with: { name: npm, path: dist }
+      - run: ./test/npm.sh
+        shell: bash
 
   ios:
     needs: check
@@ -90,21 +114,3 @@ jobs:
         run: >-
           xcodebuild build -quiet -project ios/Tunnelvision.xcodeproj -scheme Tunnelvision
           -destination generic/platform=iOS CODE_SIGNING_ALLOWED=NO
-
-  release:
-    if: github.ref_type == 'tag'
-    needs: [check, install, package]
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v8
-        with: { path: dist, merge-multiple: true }
-      - name: Publish the release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          (cd dist && sha256sum -- * > SHA256SUMS)
-          gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --title "tunnelvision ${GITHUB_REF_NAME#v}" \
-            --notes-file .github/release-notes.md --generate-notes

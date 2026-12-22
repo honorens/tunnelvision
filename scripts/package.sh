@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds release files into dist/:  scripts/package.sh cli|macos|windows|linux|android
+# Builds release files into dist/:  scripts/package.sh cli|npm|macos|windows|linux|android
 #
 # Environment: MACOS_IDENTITY=<codesign identity, default ad-hoc>
 #              ANDROID_KEYSTORE=<file> and GOGIO_SIGNPASS=<password> (default: the debug key)
@@ -25,6 +25,15 @@ case "${1:-}" in
     done
     go run ./cmd/tunnelvision bundle dist/tunnelvision-server.tar.gz
     cp install.sh dist/install.sh
+    ;;
+  npm) # after "cli": wraps those programs into one package
+    package="$TMP/npm"
+    cp -R npm "$package"
+    cp dist/tunnelvision-cli-* "$package/bin/"
+    chmod 755 "$package"/bin/*
+    cp LICENSE "$package/"
+    (cd "$package" && npm pkg set version="$VERSION")
+    npm pack --silent --pack-destination dist "$package"
     ;;
   macos)
     gogio -target macos -arch arm64,amd64 -o "$TMP/Tunnelvision.app"

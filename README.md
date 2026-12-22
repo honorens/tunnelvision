@@ -21,6 +21,10 @@
 
 ## Install
 
+| 🖱️ [App](#with-the-app) | ⌨️ [`npx tunnelvision`](#with-npx) | 🖥️ [On the server](#on-the-server-itself) |
+|:---:|:---:|:---:|
+| buttons, no typing of commands | one line in your terminal | one line on the server |
+
 ### With the app
 
 | Your device | Download |
@@ -38,27 +42,31 @@ The computer may warn about an unknown developer: [what to press](docs/install.m
   <img src="docs/images/screens/done.png" alt="The finished setup with a QR code" width="49%">
 </p>
 
-### With one command
+### With npx
 
-Log in to the server and paste:
+Have [Node.js](https://nodejs.org)? One line on your computer is enough:
+
+```sh
+npx tunnelvision
+```
+
+```text
+  Server address: 203.0.113.7
+  User name [root]:
+  Your domain [none, use a free automatic one]:
+  ✓ Logging in
+  ✓ Checking the server
+  ✓ Preparing Docker
+  ··●·· Creating your keys 4s
+```
+
+To keep it: `npm install -g tunnelvision`. No Node.js? Download the same
+[command line app](docs/install.md#command-line-app) as a single file.
+
+### On the server itself
 
 ```sh
 curl -fsSL https://github.com/honorens/tunnelvision/releases/latest/download/install.sh | sudo bash
-```
-
-### From your terminal
-
-The [command line app](docs/install.md#command-line-app) asks the same questions as the graphical one:
-
-```text
-$ tunnelvision
-Server address: 203.0.113.7
-User name [root]:
-Your domain [none, use a free automatic one]:
-✓ Logging in
-✓ Checking the server
-✓ Preparing Docker
-··●·· Creating your keys 4s
 ```
 
 ## Then connect
