@@ -103,6 +103,7 @@ jobs:
         shell: bash
 
   ios:
+    if: github.ref_type != 'tag' # a release has no iOS file, and main was already checked
     needs: check
     runs-on: macos-latest
     steps:
